@@ -108,7 +108,8 @@ lemma artinMap_surjective : Surjective (artinMap (K := K) Γ) := by
   have h_re_le : (finrank K F : ℂ).re ≤ (1 : ℂ).re :=
     (TauCeti.hasPrimeDensity_const (K := K) (finrank K F : ℂ)).re_le_re
       (TauCeti.hasPrimeDensity_mul_ncard_setOf_under_eq_and_absNorm_eq F 1)
-      (.of_forall fun v _ ↦ by simp; exact (h_count v).ge)
+      (.of_forall fun v _ ↦ by
+        simp only [Complex.natCast_re, one_mul, Nat.cast_le]; exact (h_count v).ge)
   -- The degree `[F : K]` is the index of `U` (`finrank_fixedFieldOf`).
   have h_le : finrank K F ≤ 1 := by simpa using h_re_le
   exact (finrank_fixedFieldOf U).symm.trans (h_le.antisymm finrank_pos)
