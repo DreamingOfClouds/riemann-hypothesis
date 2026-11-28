@@ -899,7 +899,8 @@ lemma exists_hasPrimeDensity_neg_natCast (h : IsHeckeOfType ψ n) (hS : S.Finite
       filter_upwards [hF_eq, hF_fac] with s h_eq h_fac hs
       have hs_ne : (s : ℂ) - 1 ≠ 0 := mod_cast sub_ne_zero.mpr (Set.mem_Ioi.mp hs).ne'
       rw [primeEulerProduct_eq_eulerProd h.norm_heckeCoeff_le hs, ← h_eq hs, h_fac]
-      simp [Real.rpow_neg_natCast]
+      simp only [real_smul, ofReal_pow, ofReal_sub, ofReal_one, Real.rpow_neg_natCast, zpow_neg,
+        zpow_natCast, ofReal_inv]
       rw [mul_comm, inv_mul_cancel_left₀ (pow_ne_zero _ hs_ne)]
     simpa using TauCeti.hasPrimeDensity_of_tendsto h.norm_heckeCoeff_le hf_ne h_lim
 
