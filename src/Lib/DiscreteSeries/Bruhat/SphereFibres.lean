@@ -44,8 +44,8 @@ lemma re_star_dotProduct_self_le {κ : Type} [Fintype κ] {y : κ → ℂ} {R : 
     _ = card κ * R ^ 2 := by simp
 
 /-- A unitary multiple of `√r • Pi.single i₀ 1` has standard Hermitian form `r` for `0 ≤ r`. -/
-private lemma star_unitary_mulVec_single_dotProduct {κ : Type} [Fintype κ] [DecidableEq κ] (i₀ : κ)
-    {r : ℝ} (hr : 0 ≤ r) (h : U (1 : Matrix κ κ ℂ)) :
+private lemma star_unitary_mulVec_single_dotProduct {κ : Type} [Fintype κ] [DecidableEq κ]
+    (i₀ : κ) {r : ℝ} (hr : 0 ≤ r) (h : U (1 : Matrix κ κ ℂ)) :
     star (h.val.val *ᵥ √r • Pi.single i₀ 1) ⬝ᵥ
       (1 : Matrix κ κ ℂ) *ᵥ (h.val.val *ᵥ √r • Pi.single i₀ 1) = r := by
   rw [U.form_mulVec_mulVec]
@@ -89,10 +89,11 @@ private lemma lintegral_eq_lintegral_sphereMass {κ : Type} [Fintype κ] [Decida
 
 /-- The `sphereDensity`-weighted invariant sphere measure at level `β` gives the coordinate box
 `{y | ∀ i, ‖y i‖ ≤ R}` mass at most `sphereDensity (card κ) (card κ * R ^ 2)`. -/
-private lemma sphereMass_box_le {κ : Type} [Fintype κ] [DecidableEq κ] (hκ : 1 < card κ) (i₀ : κ)
-    (β : skewAdjoint ℂ) (R : ℝ) :
+private lemma sphereMass_box_le {κ : Type} [Fintype κ] [DecidableEq κ] (hκ : 1 < card κ)
+    (i₀ : κ) (β : skewAdjoint ℂ) (R : ℝ) :
     ENNReal.ofReal (sphereDensity (card κ) (2 * β.val.im)⁺) *
-        volume ((fun h : U (1 : Matrix κ κ ℂ) ↦ h.val.val *ᵥ √(2 * β.val.im) • Pi.single i₀ 1) ⁻¹'
+        volume ((fun h : U (1 : Matrix κ κ ℂ) ↦
+          h.val.val *ᵥ √(2 * β.val.im) • Pi.single i₀ 1) ⁻¹'
           {y : κ → ℂ | ∀ i : κ, ‖y i‖ ≤ R}) ≤
       ENNReal.ofReal (sphereDensity (card κ) (card κ * R ^ 2)) := by
   let point (r : ℝ) (h : U (1 : Matrix κ κ ℂ)) : κ → ℂ := h.val.val *ᵥ √r • Pi.single i₀ 1
